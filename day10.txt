@@ -1,0 +1,81 @@
+#create ,delete and move file
+read -p "Which operation do you want? (1: Create, 2: Move, 3: Remove): " operation
+
+case $operation in
+  1) # Create a new file
+    read -p "Enter the file name: " name
+    touch "$name.log"  # Creates a log file with the given name
+    echo "File '$name.log' created."
+    ;;
+  
+  2) # Move a file
+    read -p "Enter the source file name: " name2
+    name2="/home/aki/$name2.txt"  # Replace with the full path to your file
+    
+    # Check if the source file exists
+    if [ -e "$name2" ]; then
+      read -p "Enter the destination directory: " DEST_DIR
+      
+      # Check if the destination directory exists
+      if [ -d "$DEST_DIR" ]; then
+        mv "$name2" "$DEST_DIR"
+        echo "File '$name2' has been moved to '$DEST_DIR'."
+      else
+        echo "Destination directory '$DEST_DIR' does not exist."
+      fi
+    else
+      echo "Source file '$name2' not found."
+    fi
+    ;;
+
+  3) # Remove a file
+    read -p "Enter the file to remove: " FILE
+    FILE="/home/aki/$FILE"  # Ensure the full path is used
+    
+    # Check if the file exists
+    if [ -e "$FILE" ]; then
+      rm "$FILE"
+      echo "File '$FILE' has been deleted."
+    else
+      echo "File '$FILE' not found."
+    fi
+    ;;
+  
+  *) # Invalid operation
+    echo "Invalid operation. Please choose 1, 2, or 3."
+    ;;
+esac
+#validate name and age
+  GNU nano 7.2                        case1.sh                                  
+read -p "enter a name:" name
+read -p "enter a age: " age
+if [[ -n $name &&  $name =~ ^[A-Za-z\ ]+$  ]]; then 
+echo  "$name"
+else 
+echo "not valid"
+fi
+if [[ -n $age && $age =~ ^[0-9]+$ && $age -gt 0 && $age -lt 100 ]];then
+echo "$age"
+else
+echo "invalid" 
+fi
+
+#system state
+  GNU nano 7.2                        case2.sh                                  
+read -p "Do u need system stat: " t
+if [[ "$t" == "yes" || "$t" == "YES" ]]; then
+touch state.txt
+df -h  >> state.txt
+free -h  >>state.txt
+ip a >> state.txt
+else
+echo "Dont need"
+fi
+#multi driven case
+read -p "enter a choice: " choice
+case $choice in
+1) touch text.txt;;
+2) mkdir  txt;;
+3) ls -l;;
+*) echo "invalid";;
+esac
